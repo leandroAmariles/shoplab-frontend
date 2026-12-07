@@ -120,7 +120,10 @@ export class MarkdownRenderer {
       ADD_URI_SAFE_ATTR: ['start', 'align', 'type'],
       RETURN_DOM_FRAGMENT: true,
     });
-    return this.sanitizer.bypassSecurityTrustHtml(this.keepOwnButtons(fragment));
+    // Without a sanitized fragment nothing of the parsed HTML can be trusted: the answer is shown as plain text.
+    return this.sanitizer.bypassSecurityTrustHtml(
+      fragment === null ? escapeHtml(text) : this.keepOwnButtons(fragment),
+    );
   }
 
   /** A marker is a citation only outside links and when the answer has sources; `[1](url)` stays a link. */
