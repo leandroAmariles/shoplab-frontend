@@ -4,6 +4,19 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # @angular/* packages pin each other with exact peer dependencies; separate PRs fail with ERESOLVE.
+    groups:
+      angular:
+        patterns:
+          - "@angular/*"
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Node major bumps follow the version used in CI, not Dependabot.
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
