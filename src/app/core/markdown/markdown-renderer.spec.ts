@@ -22,6 +22,16 @@ describe('MarkdownRenderer', () => {
   }
 
   describe('malicious content', () => {
+    it('shows plain text when the sanitizer gives back nothing', () => {
+      const sanitize = vi.spyOn(renderer['purify'], 'sanitize').mockReturnValue(null as never);
+
+      const dom = mount('<img src=x onerror=alert(1)> **hola**');
+      sanitize.mockRestore();
+
+      expect(dom.children.length).toBe(0);
+      expect(dom.textContent).toBe('<img src=x onerror=alert(1)> **hola**');
+    });
+
     it('removes script elements', () => {
       const dom = mount('<script>alert(1)</script>hola');
 
