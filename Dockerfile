@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Base images are pinned by digest; Dependabot (docker ecosystem) keeps them current.
 
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+FROM node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 AS build
 WORKDIR /workspace
 COPY . .
 # The secret is named as the publish workflow of shoplab-ci sends it. Locally: --secret id=github_token,env=GITHUB_TOKEN
