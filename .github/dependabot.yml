@@ -9,6 +9,9 @@ updates:
       angular:
         patterns:
           - "@angular/*"
+    # Private package: Dependabot has no credential to read it, so it is updated by hand (LAB-156).
+    ignore:
+      - dependency-name: "@leandroamariles/shoplab-contracts"
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
